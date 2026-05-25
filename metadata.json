@@ -1,0 +1,10 @@
+{
+  "name": "Remix: Cognitive Speech Screener",
+  "description": "An interactive cognitive decline screening app utilizing speech recognition, vocal timing metrics, Google Speech Commands, and deep learning simulations.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
