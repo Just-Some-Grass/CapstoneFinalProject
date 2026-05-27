@@ -5,18 +5,43 @@
 
 import { ModelLayer, TrialResult } from "./types";
 
-// List of Cognitive Auditory Stimuli for Dementia & Vocal Decline Assessment
+// List of Cognitive Auditory Stimuli for Dementia & Vocal Decline Assessment using official Google Speech Commands
 export const GOOGLE_SPEECH_COMMANDS = [
-  { word: "NO IFS ANDS OR BUTS", category: "Language Repeats", difficulty: "Hard", phonetic: "/noʊ ɪfs ændz ɔːr bʌts/", testGoal: "Standard clinical evaluation for repetition anomalies, indicating conduction aphasia & early dementia decline." },
-  { word: "LAVENDER", category: "Short-term Memory", difficulty: "Medium", phonetic: "/ˈlæv.ən.dər/", testGoal: "Auditory lexical recall test. Prolonged onset captures hippocampal retrieval hesitation and memory path lapses." },
-  { word: "EARLY BIRD", category: "Semantic Access", difficulty: "Medium", phonetic: "/ˈɜːr.li bɜːrd/", testGoal: "Assesses automatic semantic association speed and historical linguistical schemas." },
-  { word: "TOMORROW", category: "Temporal Focus", difficulty: "Easy", phonetic: "/təˈmɔːr.oʊ/", testGoal: "Tests multi-syllabic articulation flow consistency. Micro-stutters show initial structural memory processing strain." },
-  { word: "SQUARE CLOCK", category: "Visuospatial Cue", difficulty: "Hard", phonetic: "/skwer klɑːk/", testGoal: "Visuospatial executive command. High reaction delay highlights frontotemporal executive path disconnects." },
-  { word: "HAPPY MEMORIES", category: "Acoustic Prosody", difficulty: "Medium", phonetic: "/ˈhæp.i ˈmem.ər.iz/", testGoal: "Acoustic energy & emotional valence tracking. Flatness (monotone) suggests loss of prosodic motor modulation." },
-  { word: "SENSORY MOTOR", category: "Coordination", difficulty: "Hard", phonetic: "/ˈsen.sər.i ˈmoʊ.tər/", testGoal: "Assesses bilateral motor velocity and rapid tongue transitions (early muscular apraxia / dysarthria check)." },
-  { word: "SEVEN CLOVER", category: "Attention Span", difficulty: "Medium", phonetic: "/ˈsev.ən ˈkloʊ.vər/", testGoal: "Tests combined labiodental and sibilant phonetic switching under dual cognitive loads." },
-  { word: "BIRD SONG", category: "Voicing Support", difficulty: "Easy", phonetic: "/bɜːrd sɔːŋ/", testGoal: "Sustained voicing energy test. Measures rapid acoustic decay or micro-tremors in vocal cord motor tension." },
-  { word: "PRECISION TIME", category: "Visual-Vocal Planning", difficulty: "Hard", phonetic: "/prɪˈsɪʒ.ən taɪm/", testGoal: "Voice Onset Latency (VOT) assessment. Tracks microsecond cues in speech pre-motor preparation delays." }
+  { word: "YES", category: "Binary Choice", difficulty: "Easy", phonetic: "/jɛs/", testGoal: "Assesses primary motor action activation speed. Prolonged or hesitant voice onset suggests processing lag." },
+  { word: "NO", category: "Binary Choice", difficulty: "Easy", phonetic: "/noʊ/", testGoal: "Measures vocal negation latency, testing negative phonetic-motor feedback response loops in temporal lobes." },
+  { word: "UP", category: "Spatio-Directional", difficulty: "Easy", phonetic: "/ʌp/", testGoal: "Evaluates rapid voiceless plosive release coordination, checking cranial nerve motor integrity." },
+  { word: "DOWN", category: "Spatio-Directional", difficulty: "Easy", phonetic: "/daʊn/", testGoal: "Diphthong glide evaluation. Tracks motor larynx transition consistency and stability." },
+  { word: "LEFT", category: "Spatio-Directional", difficulty: "Easy", phonetic: "/lɛft/", testGoal: "Blended consonant-onset verification. Tests fine articulation velocity and lingual focus." },
+  { word: "RIGHT", category: "Spatio-Directional", difficulty: "Easy", phonetic: "/raɪt/", testGoal: "Retroflex 'R' initiation tracking. Assesses complex neuromuscular tongue retraction integrity." },
+  { word: "ON", category: "State Command", difficulty: "Easy", phonetic: "/ɑːn/", testGoal: "Open vowel resonance test. Measures fundamental frequency power and tone control." },
+  { word: "OFF", category: "State Command", difficulty: "Easy", phonetic: "/ɔːf/", testGoal: "Unvoiced dental-labial transition checking. High breathiness indicates potential motor decline." },
+  { word: "STOP", category: "Urgent Command", difficulty: "Easy", phonetic: "/stɑːp/", testGoal: "Consonant cluster (/st/) followed by sudden stop. Evaluates rapid motor stop-signal pathways." },
+  { word: "GO", category: "Action Command", difficulty: "Easy", phonetic: "/ɡoʊ/", testGoal: "Velar plosive initiation. Micro-hesitation tracks pre-motor cortex semantic mapping." },
+  { word: "ZERO", category: "Numeric Recall", difficulty: "Medium", phonetic: "/ˈzɪr.oʊ/", testGoal: "Sibilant fricative onset. High voice-onset lag can indicate parietal lobes lexical retrieval block." },
+  { word: "ONE", category: "Numeric Recall", difficulty: "Easy", phonetic: "/wʌn/", testGoal: "Labiovelar glide coordination. Serves as reference acoustic anchor for natural word flow." },
+  { word: "TWO", category: "Numeric Recall", difficulty: "Easy", phonetic: "/tuː/", testGoal: "Alveolar stop consonant precision. Flat or weak dental seals reveal muscular tone deterioration." },
+  { word: "THREE", category: "Numeric Recall", difficulty: "Medium", phonetic: "/θriː/", testGoal: "Interdental fricative with r-blend. Assesses complex muscular dyspraxia or lisp tremors." },
+  { word: "FOUR", category: "Numeric Recall", difficulty: "Easy", phonetic: "/fɔːr/", testGoal: "Labiodental glide with vocal r-coloring. Tracks long vocalization tone flatness/decay." },
+  { word: "FIVE", category: "Numeric Recall", difficulty: "Easy", phonetic: "/faɪv/", testGoal: "Double fricative (/f/ and /v/) envelope validation. Measures coordination of rapid vocal fold closures." },
+  { word: "SIX", category: "Numeric Recall", difficulty: "Medium", phonetic: "/sɪks/", testGoal: "Double sibilant sequence. High sibilance decay checks respiratory pressure and tone control." },
+  { word: "SEVEN", category: "Numeric Recall", difficulty: "Medium", phonetic: "/ˈsɛv.ən/", testGoal: "Disyllabic focal rhythm. Unstable secondary syllable envelope alerts to potential coordination slippage." },
+  { word: "EIGHT", category: "Numeric Recall", difficulty: "Easy", phonetic: "/eɪt/", testGoal: "Vowel glide ending in a stop. Verifies rapid tongue elevation and acoustic amplitude cutoff." },
+  { word: "NINE", category: "Numeric Recall", difficulty: "Easy", phonetic: "/naɪn/", testGoal: "High nasal resonance. Checks velopharyngeal port closure integrity under short memory pressure." },
+  { word: "BED", category: "Noun/Object Recall", difficulty: "Easy", phonetic: "/bɛd/", testGoal: "Bilabial stop followed by voiced alveolar stop. Evaluates precise temporal coordination of the vocal tract." },
+  { word: "BIRD", category: "Noun/Object Recall", difficulty: "Easy", phonetic: "/bɜːrd/", testGoal: "Assesses vowel color changes and secondary voicing continuation, pointing to motor stability." },
+  { word: "CAT", category: "Noun/Object Recall", difficulty: "Easy", phonetic: "/kæt/", testGoal: "Velar plosive with low front vowel. Ideal for tracking throat muscle flexibility and articulation." },
+  { word: "DOG", category: "Noun/Object Recall", difficulty: "Easy", phonetic: "/dɔːɡ/", testGoal: "Voiced alveolar to velar stop. Prolonged voice onset indicates minor pre-motor hesitancy." },
+  { word: "HAPPY", category: "Acoustic Prosody", difficulty: "Medium", phonetic: "/ˈhæp.i/", testGoal: "Glottal fricative with high final pitch. Flatness suggests decline in acoustic emotional valence." },
+  { word: "HOUSE", category: "Noun/Object Recall", difficulty: "Easy", phonetic: "/haʊs/", testGoal: "Glottal transition into diphthong and sibilant. Evaluates lung pressure and coordination." },
+  { word: "MARVIN", category: "Proper Name Recall", difficulty: "Medium", phonetic: "/ˈmɑːr.vɪn/", testGoal: "Bilabial nasal to labiodental fricative. Assesses complex facial motor fluency and sound production." },
+  { word: "SHEILA", category: "Proper Name Recall", difficulty: "Medium", phonetic: "/ˈʃiː.lə/", testGoal: "Palato-alveolar fricative leading to lateral liquid vowel. Tracks tongue positioning precision." },
+  { word: "TREE", category: "Noun/Object Recall", difficulty: "Medium", phonetic: "/triː/", testGoal: "Voiceless alveolar stop paired with retroflex/liquid. Fine-motor timing index check." },
+  { word: "WOW", category: "Acoustic Prosody", difficulty: "Medium", phonetic: "/waʊ/", testGoal: "Exclamatory vocal glide. Evaluates maximum pitch variation bounds and frequency excursion limit." },
+  { word: "BACKWARD", category: "Navigational/Motion", difficulty: "Hard", phonetic: "/ˈbækwərd/", testGoal: "Vocal control over complex disyllabic command. Tracks pre-planning delays in speech onset." },
+  { word: "FORWARD", category: "Navigational/Motion", difficulty: "Hard", phonetic: "/ˈfɔːrwərd/", testGoal: "Checks labiodental transition followed by r-coloring and terminal alveolar stop. High latency indicates memory-motor gap." },
+  { word: "FOLLOW", category: "Action Command", difficulty: "Medium", phonetic: "/ˈfɑːloʊ/", testGoal: "Labiodental fricative and lateral liquid sequence. Evaluates rapid lingual-dental speed." },
+  { word: "LEARN", category: "Cognitive State", difficulty: "Medium", phonetic: "/lɜːrn/", testGoal: "Voiced liquid to retroflex and nasal transition. Prolonged articulation shows lexical fatigue cues." },
+  { word: "VISUAL", category: "Cognitive State", difficulty: "Hard", phonetic: "/ˈvɪʒ.u.əl/", testGoal: "Voiced sibilant /ʒ/ followed by lateral liquid. Complex multi-stage motor planning and sound execution check." }
 ];
 
 // PyTorch Simulated Neural Network Layers for Speech Emotion & Pronunciation Assessment
@@ -70,7 +95,7 @@ export const DEFAULT_TRIAL_HISTORY: TrialResult[] = [
   {
     id: "trial-1",
     timestamp: "2026-05-23T10:15:00Z",
-    targetWord: "BIRD SONG",
+    targetWord: "BIRD",
     metrics: {
       reactionTimeMs: 440,
       speechDurationMs: 380,
@@ -84,7 +109,7 @@ export const DEFAULT_TRIAL_HISTORY: TrialResult[] = [
       slurringReported: false,
       vocalTremorScore: 8,
       neurologicalInference: "Highly coherent vocal coordination. Fluent, rapid motor sound activation with stable frequency lines; no acoustic dementia biomarkers detected.",
-      transcribedText: "BIRD SONG"
+      transcribedText: "BIRD"
     },
     riskScore: 95,
     classification: "Optimal Cognitive Voice Profile"
@@ -92,7 +117,7 @@ export const DEFAULT_TRIAL_HISTORY: TrialResult[] = [
   {
     id: "trial-2",
     timestamp: "2026-05-23T11:30:00Z",
-    targetWord: "LAVENDER",
+    targetWord: "HAPPY",
     metrics: {
       reactionTimeMs: 820,
       speechDurationMs: 690,
@@ -105,8 +130,8 @@ export const DEFAULT_TRIAL_HISTORY: TrialResult[] = [
       prosodyFlatness: 38,
       slurringReported: false,
       vocalTremorScore: 19,
-      neurologicalInference: "Noticeable initiation delay during hippocampal memory retrieval. Slight pitch monotone suggests potential early indicators of subclinical linguistic fatigue.",
-      transcribedText: "LAVENDER"
+      neurologicalInference: "Noticeable initiation delay during vocal prosody production. Slight tone flattening suggests potential early indicators of subclinical linguistic fatigue.",
+      transcribedText: "HAPPY"
     },
     riskScore: 78,
     classification: "Subclinical Cognitive Hesitation"
@@ -114,7 +139,7 @@ export const DEFAULT_TRIAL_HISTORY: TrialResult[] = [
   {
     id: "trial-3",
     timestamp: "2026-05-23T12:45:00Z",
-    targetWord: "NO IFS ANDS OR BUTS",
+    targetWord: "VISUAL",
     metrics: {
       reactionTimeMs: 1240,
       speechDurationMs: 1150,
@@ -127,8 +152,8 @@ export const DEFAULT_TRIAL_HISTORY: TrialResult[] = [
       prosodyFlatness: 62,
       slurringReported: true,
       vocalTremorScore: 35,
-      neurologicalInference: "Substantial repetition latency on MMSE phrase. Pre-motor hesitation and minor word bridging. Flat prosody and micro-tremor may indicate early signs of cognitive decline or MCI.",
-      transcribedText: "NO IFS... ANDS... BUTS"
+      neurologicalInference: "Substantial repetition latency on targeted multi-phonemic command. Pre-motor hesitation and minor word bridging. Flat prosody and micro-tremor may indicate early signs of cognitive decline or MCI.",
+      transcribedText: "VIS-U... AL"
     },
     riskScore: 52,
     classification: "Potential MCI Cues"

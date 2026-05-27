@@ -100,7 +100,7 @@ export default function App() {
 
   // Initialize randomized session
   const startNewSession = useCallback(() => {
-    const randomized = fisherYatesShuffle(GOOGLE_SPEECH_COMMANDS);
+    const randomized = fisherYatesShuffle(GOOGLE_SPEECH_COMMANDS).slice(0, 10);
     setShuffledList(randomized);
     setCurrentWordIndex(0);
     setEvalErrorMessage(null);
@@ -613,9 +613,6 @@ export default function App() {
 
               {/* Audio Prompt Phrase Display */}
               <div className="text-center space-y-3 w-full border-b border-slate-50 pb-6">
-                <span className="text-[9px] font-bold uppercase text-rose-600 tracking-[0.18em] bg-rose-50 px-2.5 py-0.5 rounded-none border border-rose-100/70">
-                  Assessment Path: {targetWordObject?.category || ""}
-                </span>
                 <div className="flex items-center justify-center gap-3.5 max-w-full px-2">
                   <motion.h1 
                     key={targetWordObject?.word}
